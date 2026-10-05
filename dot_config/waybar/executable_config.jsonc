@@ -41,7 +41,7 @@
       "on-click-right": "mode",
       "format": {
         "months": "<span color='#f9e2af'><b>{}</b></span>",
-        "weekdays": "<span color='#cba6f7'><b>{}</b></span>",
+        "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
         "today": "<span color='#f38ba8'><b>{}</b></span>"
       }
     },

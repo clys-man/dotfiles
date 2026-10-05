@@ -24,8 +24,8 @@ return {
         b = { bg = C.surface0, fg = C.peach },
       },
       visual = {
-        a = { bg = C.mauve, fg = C.base, gui = 'bold' },
-        b = { bg = C.surface0, fg = C.mauve },
+        a = { bg = C.blue, fg = C.base, gui = 'bold' },
+        b = { bg = C.surface0, fg = C.blue },
       },
       replace = {
         a = { bg = C.red, fg = C.base, gui = 'bold' },

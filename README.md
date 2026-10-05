@@ -29,6 +29,10 @@ Quickshell uses PipeWire/WirePlumber, NetworkManager, BlueZ, brightnessctl and p
 
 Agenda and weather integration also require GNOME Calendar's calendar service, Evolution Data Server, GNOME Online Accounts, GNOME Weather, Python GObject bindings, GWeather 4 and optionally GeoClue. Google accounts and the weather location must be configured locally. These account credentials and GNOME settings databases are not stored here.
 
+Firefox includes Mocha Blue overrides for both its browser interface (`userChrome.css`) and internal pages (`userContent.css`) in the personal and work profiles. Restart Firefox after applying CSS changes. These profiles enable `toolkit.legacyUserProfileCustomizations.stylesheets` through `user.js`.
+
+After installing or changing the bat theme, rebuild its cache with `bat cache --build`. The bat and btop configurations select their renamed Blue themes.
+
 The repository does not install applications or reproduce their account connections.
 
 ## Update

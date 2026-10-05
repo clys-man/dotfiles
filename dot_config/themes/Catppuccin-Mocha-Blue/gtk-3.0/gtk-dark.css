@@ -1924,7 +1924,7 @@ link {
 }
 
 *:visited {
-  color: #cba6f7;
+  color: #89b4fa;
 }
 
 button.link:link, button.link:link:focus, button.link:link:hover, button.link:link:active {
@@ -1932,7 +1932,7 @@ button.link:link, button.link:link:focus, button.link:link:hover, button.link:li
 }
 
 button.link:visited, button.link:visited:focus, button.link:visited:hover, button.link:visited:active {
-  color: #cba6f7;
+  color: #89b4fa;
 }
 
 button.link > label {
