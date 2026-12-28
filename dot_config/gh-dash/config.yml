@@ -88,12 +88,13 @@ keybindings:
     - key: i
       name: AI Review
       command: >
-        cd "{{.RepoPath}}" && tmux new-window -a claude "/pr-review-jira PR #{{.PrNumber}} do
-        repo {{.RepoName}} (branch {{.HeadRefName}} -> {{.BaseRefName}})"
+        cd "{{.RepoPath}}" && workmux add --pr {{.PrNumber}} -o -b --session -a work
+        -p "/pr-review-jira PR #{{.PrNumber}} do repo {{.RepoName}}
+        (branch {{.HeadRefName}} -> {{.BaseRefName}})"
     - key: f
       name: AI Pipeline Status
       command: >
-        tmux new-window -a -c "{{.RepoPath}}" claude "/pr-status {{.BaseRefName}}"
+        tmux new-session -d -s "status-{{.PrNumber}}" -c "{{.RepoPath}}" claude-work "/pr-status {{.BaseRefName}}"
 repoPaths:
   Chatbot-Maker/*: /home/dev/Projects/suri
 theme:
