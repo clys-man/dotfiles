@@ -6,7 +6,7 @@ Personal configurations managed with chezmoi, using Catppuccin Mocha with a blue
 
 - Hyprland, Hypridle, Hyprlock, Hyprpaper, Hyprtoolkit and Kanshi.
 - Quickshell bar, notifications, calendar, agenda, weather, audio, network, Bluetooth, display and power widgets, including Python helpers and SVG icons.
-- Fuzzel, Alacritty, Zsh, Starship, tmux, Neovim, btop, bat, LazyGit, LazyDocker, gh-dash and Flameshot.
+- Fuzzel, Alacritty, Zsh, Starship, tmux, Neovim, btop, bat, LazyGit, LazyDocker, gh-dash, and helper scripts for screenshots (grim, slurp, satty) and clipboard history (cliphist, wl-clipboard).
 - GTK 3/4, local Catppuccin theme assets, Qt environment settings and desktop portal preferences.
 - VS Code settings and keybindings, OpenCode theme settings and Firefox theme overrides for the personal and work profiles.
 - Existing Waybar, SwayNC and Wlogout configurations, retained for optional use.
@@ -32,6 +32,23 @@ Agenda and weather integration also require GNOME Calendar's calendar service, E
 Firefox includes Mocha Blue overrides for both its browser interface (`userChrome.css`) and internal pages (`userContent.css`) in the personal and work profiles. Restart Firefox after applying CSS changes. These profiles enable `toolkit.legacyUserProfileCustomizations.stylesheets` through `user.js`.
 
 After installing or changing the bat theme, rebuild its cache with `bat cache --build`. The bat and btop configurations select their renamed Blue themes.
+
+Tmux uses Catppuccin Mocha v2.3.2 while preserving the original statusline layout. Install the theme plugin before loading the tmux configuration (plugin installations are excluded from this repository):
+
+```sh
+git clone --depth 1 --branch v2.3.2 https://github.com/catppuccin/tmux.git "$HOME/.config/tmux/plugins/catppuccin/tmux"
+tmux source-file "$HOME/.config/tmux/tmux.conf"
+```
+
+Tmux plugins are managed by TPM. With TPM installed at `~/.tmux/plugins/tpm`, install the configured plugins using `~/.tmux/plugins/tpm/bin/install_plugins`, then reload the configuration. The plugins include tmux-resurrect, tmux.nvim, tmux-continuum, tmux-fzf, tmux-thumbs, tmux-yank and tmux-open. Continuum loads after the statusline, saves every 15 minutes and restores on server startup.
+
+Install `fzf`, Rust/Cargo (to build tmux-thumbs), `wl-clipboard` for Wayland copying, and `xdg-utils` for opening links. Build tmux-thumbs once with:
+
+```sh
+cargo build --release --locked --manifest-path "$HOME/.config/tmux/plugins/tmux-thumbs/Cargo.toml"
+```
+
+The prefix is `Ctrl+a`: use prefix then `F` for tmux-fzf, prefix then `Space` for tmux-thumbs, and prefix then `[` for copy mode. In copy mode, select with `Space`, copy with `y`, or open the selection with `o`.
 
 The repository does not install applications or reproduce their account connections.
 

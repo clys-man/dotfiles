@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Cancel selection without capturing the whole screen or opening an editor.
+region=$(slurp) || exit 0
+[[ -n "$region" ]] || exit 0
+
+capture_file=$(mktemp --suffix=.png)
+trap 'rm -f -- "$capture_file"' EXIT
+grim -g "$region" "$capture_file"
+
+output_dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p -- "$output_dir"
+satty --filename "$capture_file" \
+    --copy-command wl-copy \
+    --output-filename "$output_dir/Screenshot-%Y%m%d-%H%M%S.png" \
+    --actions-on-enter save-to-clipboard \
+    --early-exit copy

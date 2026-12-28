@@ -52,6 +52,7 @@ local runtimeDir = os.getenv("XDG_RUNTIME_DIR")
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
+	hl.exec_cmd("{{ .chezmoi.homeDir }}/.local/bin/start-clipboard-history")
 	-- hl.exec_cmd(terminal)
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("pidof kanshi >/dev/null || kanshi")
@@ -280,8 +281,8 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 local mainModShift = mainMod .. " + SHIFT"
 local mainModShiftAlt = mainMod .. " + SHIFT + ALT"
 
--- Printscreen
-hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"))
+-- Select a region, then annotate with Satty.
+hl.bind("Print", hl.dsp.exec_cmd("{{ .chezmoi.homeDir }}/.local/bin/screenshot-annotate"))
 
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(firefoxPersonal)) -- personal browser
 hl.bind(mainModShift .. " + F", hl.dsp.exec_cmd(firefoxWork)) -- work browser
@@ -298,6 +299,8 @@ hl.bind(
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("{{ .chezmoi.homeDir }}/.local/bin/clipboard-menu"))
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker --autocopy --format hex"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("nm-connection-editor"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(terminal .. " --class bluetui,bluetui --title bluetui -e bluetui"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal .. " --class btop,btop --title btop -e btop"))
@@ -313,9 +316,9 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainModShiftAlt .. " + P", hl.dsp.exec_cmd("shutdown -h now"))
 hl.bind(mainModShiftAlt .. " + R", hl.dsp.exec_cmd("reboot"))
-hl.bind(mainModShiftAlt .. " + L", hl.dsp.exec_cmd("hyprctl dispatch exit"))
--- hl.bind(mainModShiftAlt .. " + S", hl.dsp.exec_cmd("sleep 1 && hyprctl dispatch dpms off"))
--- hl.bind(mainModShift .. " + S", hl.dsp.exec_cmd("sleep 1 && hyprctl dispatch dpms on"))
+hl.bind(mainModShiftAlt .. " + L", hl.dsp.exit())
+-- hl.bind(mainModShiftAlt .. " + S", hl.dsp.exec_cmd("sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'"))
+-- hl.bind(mainModShift .. " + S", hl.dsp.exec_cmd("sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'"))
 
 -- Move focus with mainMod + Shift + Vim keys
 hl.bind(mainModShift .. " + H", hl.dsp.focus({ direction = "left" }))
@@ -390,6 +393,33 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 
 -- Example window rules that are useful
+
+-- Keep the screenshot editor floating and centered.
+hl.window_rule({
+    name = "satty-floating",
+    match = { class = "^(com.gabm.satty|satty)$" },
+    float = true,
+    center = true,
+})
+
+-- Firefox assigns the extension title after opening the window.
+-- Handle both events and position each Bitwarden window once.
+local centeredBitwardenWindows = {}
+local function centerBitwarden(window)
+	if not window or centeredBitwardenWindows[window.address] then return end
+	if not (window.class or ""):match("^firefox") then return end
+	if not (window.title or ""):match("^Extension: %(Bitwarden[^)]*%)") then return end
+	centeredBitwardenWindows[window.address] = true
+	hl.dispatch(hl.dsp.window.float({ window = window, action = "set" }))
+	hl.dispatch(hl.dsp.window.resize({ window = window, x = 420, y = 620, relative = false }))
+	hl.dispatch(hl.dsp.window.center({ window = window }))
+end
+hl.on("window.open", centerBitwarden)
+hl.on("window.title", centerBitwarden)
+hl.on("window.close", function(window)
+	if window then centeredBitwardenWindows[window.address] = nil end
+end)
+for _, window in ipairs(hl.get_windows()) do centerBitwarden(window) end
 
 local suppressMaximizeRule = hl.window_rule({
 	-- Ignore maximize requests from all apps. You'll probably like this.
@@ -492,6 +522,35 @@ hl.window_rule({
 	size = "536 572",
 })
 
+-- Firefox sets the call title after creating the window.
+local configuredWhatsAppCalls = {}
+local function floatWhatsAppCall(window)
+	if not window or configuredWhatsAppCalls[window.address] then return end
+	if window.class ~= "firefox-personal" then return end
+	if not (window.title or ""):match("^WhatsApp call") then return end
+	configuredWhatsAppCalls[window.address] = true
+	hl.dispatch(hl.dsp.window.float({ window = window, action = "set" }))
+	hl.dispatch(hl.dsp.window.pin({ window = window, action = "set" }))
+	hl.dispatch(hl.dsp.window.resize({ window = window, x = 480, y = 360, relative = false }))
+end
+hl.on("window.open", floatWhatsAppCall)
+hl.on("window.title", floatWhatsAppCall)
+hl.on("window.close", function(window)
+	if window then configuredWhatsAppCalls[window.address] = nil end
+end)
+for _, window in ipairs(hl.get_windows()) do floatWhatsAppCall(window) end
+
+hl.window_rule({
+	name = "whatsapp-call-floating",
+	match = {
+		class = "^(firefox-personal)$",
+		title = "^WhatsApp call.*$",
+	},
+	float = true,
+	pin = true,
+	size = "480 360",
+})
+
 hl.window_rule({
 	name = "picture-in-picture",
 	match = { title = "^(Picture-in-Picture)$" },
@@ -542,3 +601,6 @@ hl.window_rule({
 	move = "20 monitor_h-120",
 	float = true,
 })
+
+-- Local desktop integrations
+require("desktop-integrations")

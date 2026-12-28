@@ -29,7 +29,6 @@ alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
 alias ls='exa --icons -l --git'
 alias lsa='ls -a'
 alias lg='lazygit'
-alias cat='bat'
 alias grep='grep --color=auto'
 
 ZINIT_HOME="$HOME/.local/share/zinit/zinit.git"
@@ -54,7 +53,12 @@ zinit light zsh-users/zsh-syntax-highlighting
 [[ -f "$HOME/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh" ]] && source "$HOME/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh"
 
 eval "$(starship init zsh)"
-eval "$("$HOME/.local/bin/mise" activate zsh)"
+# mise só via shims (~/.zshenv): o activate fixava o Node da pasta atual no PATH e os
+# processos filhos (ex: build do Aspire) ignoravam o .node-version de cada projeto
+# eval "$("$HOME/.local/bin/mise" activate zsh)"
 
 # opencode
 export PATH={{ .chezmoi.homeDir }}/.opencode/bin:$PATH
+
+# Added by get-aspire-cli.sh
+export PATH="$HOME/.aspire/bin:$PATH"

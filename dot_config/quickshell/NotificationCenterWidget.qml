@@ -18,6 +18,7 @@ RowLayout {
         RowLayout {
             Layout.fillWidth: true
             PanelLabel { Layout.fillWidth: true; text: "Notifications"; font.pixelSize: 15; font.bold: true }
+            PanelAction { text: center.store.doNotDisturb ? "Resume" : "Do not disturb"; onClicked: center.store.doNotDisturb = !center.store.doNotDisturb }
             PanelAction { text: "Clear"; enabled: center.store.count > 0; onClicked: center.store.clear() }
         }
         Flickable {

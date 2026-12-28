@@ -53,19 +53,3 @@ dbus-update-activation-environment --systemd \
 	SSH_AUTH_SOCK \
 	SSH_ASKPASS \
 	SSH_ASKPASS_REQUIRE >/dev/null 2>&1 || true
-
-if [ -n "${GNOME_KEYRING_CONTROL:-}" ]; then
-	hyprctl keyword env "GNOME_KEYRING_CONTROL,$GNOME_KEYRING_CONTROL" >/dev/null 2>&1 || true
-fi
-
-if [ -n "${SSH_AUTH_SOCK:-}" ]; then
-	hyprctl keyword env "SSH_AUTH_SOCK,$SSH_AUTH_SOCK" >/dev/null 2>&1 || true
-fi
-
-if [ -n "${SSH_ASKPASS:-}" ]; then
-	hyprctl keyword env "SSH_ASKPASS,$SSH_ASKPASS" >/dev/null 2>&1 || true
-fi
-
-if [ -n "${SSH_ASKPASS_REQUIRE:-}" ]; then
-	hyprctl keyword env "SSH_ASKPASS_REQUIRE,$SSH_ASKPASS_REQUIRE" >/dev/null 2>&1 || true
-fi

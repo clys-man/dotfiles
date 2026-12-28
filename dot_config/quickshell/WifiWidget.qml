@@ -78,6 +78,9 @@ ColumnLayout {
         function onConnectionFailed(reason) { wifi.message = "Could not connect. Check the password and try again."; }
         function onConnectedChanged() { if (wifi.selected && wifi.selected.connected) { wifi.message = ""; wifi.selected = null; } }
     }
+    PanelLabel { visible: wifi.app.portal.required; Layout.fillWidth: true; text: "This network requires sign-in before accessing the Internet."; color: "#f9e2af" }
+    PanelAction { visible: wifi.app.portal.required; Layout.fillWidth: true; text: "Open network sign-in"; accent: true; onClicked: wifi.app.portal.open() }
+    PanelAction { visible: wifi.app.portal.required; Layout.fillWidth: true; text: "Check connection again"; onClicked: Networking.checkConnectivity() }
     PanelLabel { visible: wifi.wiredDevices.length > 0; text: "Ethernet"; color: "#a6adc8" }
     Repeater {
         model: wifi.wiredDevices

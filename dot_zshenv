@@ -1,4 +1,6 @@
 . "$HOME/.cargo/env"
 eval "$("$HOME/.local/bin/mise" activate zsh --shims)"
+# dotnet direto, antes dos shims: via shim o mise injeta o Node da pasta atual no PATH do build inteiro
+export PATH="$HOME/.dotnet:$PATH"
 
 export SSL_CERT_DIR="$HOME/.aspnet/dev-certs/trust:/etc/ssl/certs"

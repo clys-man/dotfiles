@@ -17,6 +17,8 @@ ShellRoot {
     property alias notifications: notificationStore
     NotificationStore { id: notificationStore; centerOpen: root.popupKind === "calendar" }
     NotificationToasts { app: root }
+    CaptivePortal { id: captivePortal }
+    property alias portal: captivePortal
     property bool shown: true
     property string popupKind: ""
     property var popupOwner: null
@@ -84,6 +86,16 @@ ShellRoot {
     Timer { interval: 1000; running: true; repeat: true; onTriggered: root.now = new Date() }
     IpcHandler {
         target: "bar"
+        function notificationSilence(): void { notificationStore.doNotDisturb = !notificationStore.doNotDisturb; }
+        function notificationDismiss(): void { if (notificationStore.entries.length) notificationStore.dismiss(notificationStore.entries[0].key); }
+        function notificationAction(): void {
+            const entry = notificationStore.entries.find(e => !!notificationStore.live(e));
+            if (!entry) return;
+            const action = entry.actions.find(a => a.id === "default") || (entry.actions.length === 1 ? entry.actions[0] : null);
+            if (action) notificationStore.invoke(entry.key, action.id);
+            else if (entry.actions.length) openFocused("calendar");
+            else notificationStore.dismiss(entry.key);
+        }
         function toggle(): void { root.closePopup(); root.shown = !root.shown; }
         function open(kind: string, monitor: string): void {
             if (["calendar", "wifi", "bluetooth", "tray", "audio", "display", "power"].indexOf(kind) < 0) return;
@@ -97,7 +109,7 @@ ShellRoot {
             if (bar) root.openPopup(kind, bar, null);
         }
         function inspect(): string {
-            return JSON.stringify({popup: root.popupKind, notifications: notificationStore.count, doNotDisturb: notificationStore.doNotDisturb, panels: root.panels.map(p => p.screen.name), wifiDevices: Networking.devices.values.filter(d => d.type === DeviceType.Wifi).length, bluetooth: !!Bluetooth.defaultAdapter, trayItems: SystemTray.items.values.length});
+            return JSON.stringify({popup: root.popupKind, notifications: notificationStore.count, doNotDisturb: notificationStore.doNotDisturb, captivePortal: captivePortal.required, connectivity: NetworkConnectivity.toString(Networking.connectivity), panels: root.panels.map(p => p.screen.name), wifiDevices: Networking.devices.values.filter(d => d.type === DeviceType.Wifi).length, bluetooth: !!Bluetooth.defaultAdapter, trayItems: SystemTray.items.values.length});
         }
         function workspace(monitor: string, id: int): void { root.workspace(monitor, id); }
         function workspaces(monitor: string): string { return JSON.stringify(root.workspaceIds(monitor)); }
@@ -213,7 +225,7 @@ ShellRoot {
                         id: controls
                         anchors.centerIn: parent
                         spacing: 0
-                        BarButton { grouped: true; id: wifiButton; iconName: root.status.vpn && root.status.vpn.length > 0 ? "shield" : root.connectedDevice && root.connectedDevice.type === DeviceType.Wired ? "ethernet" : root.connectedDevice ? "wifi" : "wifi-off"; foreground: root.status.vpn && root.status.vpn.length > 0 ? "#a6e3a1" : "#cdd6f4"; tooltip: root.status.vpn && root.status.vpn.length > 0 ? "VPN: " + root.status.vpn.join(", ") : root.connectedNetwork ? root.connectedNetwork.name : "Network"; onClicked: root.openPopup("wifi", panel, wifiButton) }
+                        BarButton { grouped: true; id: wifiButton; iconName: root.status.vpn && root.status.vpn.length > 0 ? "shield" : root.connectedDevice && root.connectedDevice.type === DeviceType.Wired ? "ethernet" : root.connectedDevice ? "wifi" : "wifi-off"; foreground: root.portal.required ? "#f9e2af" : root.status.vpn && root.status.vpn.length > 0 ? "#a6e3a1" : "#cdd6f4"; tooltip: root.portal.required ? "Network sign-in required" : root.status.vpn && root.status.vpn.length > 0 ? "VPN: " + root.status.vpn.join(", ") : root.connectedNetwork ? root.connectedNetwork.name : "Network"; onClicked: root.openPopup("wifi", panel, wifiButton) }
                         BarButton { grouped: true; id: bluetoothButton; iconName: Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.enabled ? "bluetooth" : "bluetooth-muted"; tooltip: "Bluetooth"; onClicked: button => { if (button === Qt.RightButton && Bluetooth.defaultAdapter) Bluetooth.defaultAdapter.enabled = !Bluetooth.defaultAdapter.enabled; else root.openPopup("bluetooth", panel, bluetoothButton); } }
                         BarButton { grouped: true; id: displayButton; visible: root.status.brightness !== null && root.status.brightness !== undefined; iconName: root.status.night ? "moon" : "sun"; text: root.status.brightness + "%"; tooltip: "Brightness and display"; onClicked: root.openPopup("display", panel, displayButton); onScrolled: up => root.run(["brightnessctl", "-e4", "-n2", "set", up ? "5%+" : "5%-"]) }
                         BarButton { grouped: true; id: audioButton; implicitWidth: volumeContent.implicitWidth + 20

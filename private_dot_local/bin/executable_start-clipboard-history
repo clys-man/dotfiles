@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Keep one pair of clipboard watchers per graphical session.
+exec 9>"${XDG_RUNTIME_DIR:?}/cliphist-watch.lock"
+flock -n 9 || exit 0
+wl-paste --type text --watch cliphist store &
+text_watcher=$!
+wl-paste --type image --watch cliphist store &
+image_watcher=$!
+trap 'kill "$text_watcher" "$image_watcher" 2>/dev/null || true' EXIT
+trap 'exit 0' TERM INT
+wait -n "$text_watcher" "$image_watcher"

@@ -1,0 +1,34 @@
+/* Catppuccin Mocha Blue — Firefox internal pages. */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:newtab"), url-prefix("about:home"), url-prefix("about:config"), url-prefix("about:profiles"), url-prefix("about:support") {
+  :root {
+    color-scheme: dark !important;
+    --color-accent-primary: #89b4fa !important;
+    --color-accent-primary-hover: #a6c7fc !important;
+    --color-accent-primary-active: #74a8f7 !important;
+    --color-accent-primary-selected: #74a8f7 !important;
+    --text-color-accent-primary-selected: #1e1e2e !important;
+    --background-color-canvas: #1e1e2e !important;
+    --background-color-box: #181825 !important;
+    --text-color: #cdd6f4 !important;
+    --text-color-deemphasized: #a6adc8 !important;
+    --border-color-deemphasized: #45475a !important;
+    --border-color-interactive: #585b70 !important;
+    --button-background-color: #313244 !important;
+    --button-background-color-hover: #45475a !important;
+    --button-background-color-active: #585b70 !important;
+    --button-border-color: #89b4fa !important;
+    --link-color: #89b4fa !important;
+    --link-color-hover: #a6c7fc !important;
+    --link-color-active: #74a8f7 !important;
+    --focus-outline-color: #89b4fa !important;
+    --in-content-page-background: #1e1e2e !important;
+    --in-content-page-color: #cdd6f4 !important;
+    --in-content-box-background: #181825 !important;
+    --in-content-primary-button-background: #89b4fa !important;
+    --in-content-primary-button-background-hover: #a6c7fc !important;
+    --in-content-primary-button-background-active: #74a8f7 !important;
+    --in-content-primary-button-text-color: #1e1e2e !important;
+    --in-content-accent-color: #89b4fa !important;
+    --in-content-link-color: #89b4fa !important;
+  }
+}

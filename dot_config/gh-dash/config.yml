@@ -88,14 +88,14 @@ keybindings:
     - key: i
       name: AI Review
       command: >
-        cd {{.RepoPath}} && claude "/pr-review-jira PR #{{.PrNumber}} do
+        cd "{{.RepoPath}}" && tmux new-window -a claude "/pr-review-jira PR #{{.PrNumber}} do
         repo {{.RepoName}} (branch {{.HeadRefName}} -> {{.BaseRefName}})"
     - key: f
       name: AI Pipeline Status
       command: >
-        cd {{.RepoPath}} && claude "/pr-status {{.BaseRefName}}"
+        tmux new-window -a -c "{{.RepoPath}}" claude "/pr-status {{.BaseRefName}}"
 repoPaths:
-  Chatbot-Maker/*: ~/Projects/suri
+  Chatbot-Maker/*: /home/dev/Projects/suri
 theme:
   ui:
     sectionsShowCount: true
