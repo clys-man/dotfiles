@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Claude Code com a conta do trabalho.
+# Com --memory (em qualquer posição) ou com qualquer opção do `ai-memory run`
+# (--new, --workstream, --fresh, --yolo, ...), inicia pelo ai-memory (workstream gerenciado).
+# As opções do ai-memory vão antes de `claude`; o resto é repassado ao Claude.
+export CLAUDE_CONFIG_DIR="$HOME/.claude-work"
+
+use_memory=0
+mem_args=()
+claude_args=()
+
+while [ $# -gt 0 ]; do
+  arg=$1; shift
+  case "$arg" in
+    --memory)
+      use_memory=1 ;;
+    # opções do ai-memory run que recebem valor
+    --new|--workstream|--workspace|--project|--project-id|--language|--data-dir|--config|--executable|--profile|--env|--env-file|--jail-map|--jail-rw-map)
+      use_memory=1; mem_args+=("$arg" "$1"); shift ;;
+    --new=*|--workstream=*|--workspace=*|--project=*|--project-id=*|--language=*|--data-dir=*|--config=*|--executable=*|--profile=*|--env=*|--env-file=*|--jail-map=*|--jail-rw-map=*)
+      use_memory=1; mem_args+=("$arg") ;;
+    # opções do ai-memory run sem valor
+    --or-new|--yolo|--jail|--jail=*|--no-jail|--fresh|--force-unlock|--no-autowire|--no-exit-prompt|--require-server)
+      use_memory=1; mem_args+=("$arg") ;;
+    --)
+      claude_args+=("$@"); break ;;
+    *)
+      claude_args+=("$arg") ;;
+  esac
+done
+
+if [ "$use_memory" -eq 1 ]; then
+  exec ai-memory run --env CLAUDE_CONFIG_DIR="$CLAUDE_CONFIG_DIR" "${mem_args[@]}" claude "${claude_args[@]}"
+fi
+exec claude "${claude_args[@]}"
