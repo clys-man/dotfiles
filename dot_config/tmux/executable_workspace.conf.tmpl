@@ -65,6 +65,7 @@ bind -n M-w command-prompt -I "#W" "rename-window '%%'"
 # Session.
 bind -n M-r command-prompt -I "#S" "rename-session '%%'"
 
+{{ if ne (get .chezmoi.osRelease "id") "opensuse-microos" -}}
 # Workmux.
 bind -n M-s display-popup -w 90% -h 80% -E "workmux dashboard"
 bind -n M-a run-shell "workmux last-done"
@@ -85,6 +86,7 @@ set -g @continuum-restore 'on'
 set -g @catppuccin_flavor 'mocha'
 run '~/.config/tmux/plugins/catppuccin/tmux/catppuccin.tmux'
 
+{{ end -}}
 # Preserve the original statusline layout with the Mocha palette.
 onedark_black="#1e1e2e"
 dark_black="#181825"
@@ -115,5 +117,13 @@ setw -g window-status-format '#I#[fg=#a6adc8,bg=#181825]:#W#[fg=#89b4fa,bg=#1818
 # Set the style for the _current_ window.
 setw -g window-status-current-format '#[fg=#cdd6f4,bg=#181825]#I#[fg=#a6adc8]:#[fg=#cdd6f4,bold]#W#[fg=#89b4fa]#F '
 
+{{ if ne (get .chezmoi.osRelease "id") "opensuse-microos" -}}
 # Load plugins after the theme/statusline so continuum can schedule saves.
 run '~/.tmux/plugins/tpm/tpm'
+{{- else -}}
+# Plugins fixados em .chezmoiexternal.toml.tmpl, sem TPM. Continuum depois da statusline.
+set -g @continuum-save-interval '15'
+set -g @continuum-restore 'on'
+run '~/.config/tmux/plugins/tmux-resurrect/resurrect.tmux'
+run '~/.config/tmux/plugins/tmux-continuum/continuum.tmux'
+{{- end }}

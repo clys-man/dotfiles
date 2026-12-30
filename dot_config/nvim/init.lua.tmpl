@@ -1,3 +1,6 @@
+{{- if eq (get .chezmoi.osRelease "id") "opensuse-microos" -}}
+{{ template "nvim-server.lua" . }}
+{{- else -}}
 require 'core.options' -- Load general options
 require 'core.keymaps' -- Load general keymaps
 require 'core.snippets' -- Custom code snippets
@@ -37,3 +40,4 @@ require('lazy').setup {
   require 'plugins.vimtex',
   require 'plugins.snacks',
 }
+{{ end -}}

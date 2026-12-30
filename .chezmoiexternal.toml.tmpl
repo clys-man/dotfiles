@@ -1,0 +1,26 @@
+{{- if eq (get .chezmoi.osRelease "id") "opensuse-microos" -}}
+[".zsh/zsh-autosuggestions"]
+    type = "archive"
+    url = "https://github.com/zsh-users/zsh-autosuggestions/archive/85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5.tar.gz"
+    exact = true
+    stripComponents = 1
+
+[".zsh/zsh-syntax-highlighting"]
+    type = "archive"
+    url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/85d8df2429db0a1eba933f2d4d1f06ed4782f2ae.tar.gz"
+    exact = true
+    stripComponents = 1
+
+[".config/tmux/plugins/tmux-resurrect"]
+    type = "archive"
+    url = "https://github.com/tmux-plugins/tmux-resurrect/archive/cff343cf9e81983d3da0c8562b01616f12e8d548.tar.gz"
+    exact = true
+    stripComponents = 1
+
+[".config/tmux/plugins/tmux-continuum"]
+    type = "archive"
+    url = "https://github.com/tmux-plugins/tmux-continuum/archive/0698e8f4b17d6454c71bf5212895ec055c578da0.tar.gz"
+    exact = true
+    stripComponents = 1
+
+{{ end -}}
