@@ -1,6 +1,8 @@
-. "$HOME/.cargo/env"
-eval "$("$HOME/.local/bin/mise" activate zsh --shims)"
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+[[ -x "$HOME/.local/bin/mise" ]] && eval "$("$HOME/.local/bin/mise" activate zsh --shims)"
 # dotnet direto, antes dos shims: via shim o mise injeta o Node da pasta atual no PATH do build inteiro
-export PATH="$HOME/.dotnet:$PATH"
+[[ -d "$HOME/.dotnet" ]] && export PATH="$HOME/.dotnet:$PATH"
 
-export SSL_CERT_DIR="$HOME/.aspnet/dev-certs/trust:/etc/ssl/certs"
+[[ -d "$HOME/.aspnet/dev-certs/trust" ]] && export SSL_CERT_DIR="$HOME/.aspnet/dev-certs/trust:/etc/ssl/certs"
+# Um teste falso na ultima linha nao deve virar o status de saida do arquivo
+true

@@ -52,6 +52,14 @@ The prefix is `Ctrl+a`: use prefix then `F` for tmux-fzf, prefix then `Space` fo
 
 The repository does not install applications or reproduce their account connections.
 
+## Server profile
+
+On openSUSE MicroOS (detected through `/etc/os-release`), the same `chezmoi apply` installs only terminal configuration: Zsh, Starship, tmux, Git, bat, btop, LazyGit and a plugin-free Neovim. `.chezmoiignore` skips everything else. New desktop configurations must be added to that list.
+
+The server Zsh and Neovim files are in `.chezmoitemplates`. Zsh and tmux plugins are pinned to commits in `.chezmoiexternal.toml.tmpl`, so TPM, zinit and Oh My Zsh are not needed there.
+
+`nvim/init.lua` and `tmux/workspace.conf` are templates; use `chezmoi edit` for them, because `re-add` skips templates.
+
 ## Update
 
 ```sh

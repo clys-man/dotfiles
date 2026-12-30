@@ -1,1 +1,34 @@
 README.md
+{{ if eq (get .chezmoi.osRelease "id") "opensuse-microos" }}
+# Servidor sem desktop: so configuracao de terminal
+.bashrc
+.wallpapers
+.local
+.config/alacritty
+.config/environment.d
+.config/fuzzel
+.config/gh-dash
+.config/gtk-*
+.config/hypr
+.config/kanshi
+.config/lazydocker
+.config/mimeapps.list
+.config/mise
+.config/mozilla
+.config/nvim/lazy-lock.json
+.config/nvim/queries
+.config/nvim/lua/plugins
+.config/nvim/lua/core/autocmd.lua
+.config/nvim/lua/core/dotnet.lua
+.config/nvim/lua/core/keymaps.lua
+.config/nvim/lua/core/snippets.lua
+.config/opencode
+.config/Code
+.config/quickshell
+.config/swaync
+.config/telegram
+.config/themes
+.config/waybar
+.config/wlogout
+.config/xdg-desktop-portal
+{{ end }}

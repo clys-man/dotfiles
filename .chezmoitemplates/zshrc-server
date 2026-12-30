@@ -1,0 +1,30 @@
+# Perfil servidor (openSUSE MicroOS)
+export XDG_CONFIG_HOME="$HOME/.config"
+export EDITOR="nvim"
+
+path=("$HOME/.local/bin" "$HOME/bin" $path)
+typeset -U path
+
+# /etc/zshrc limita o historico a 500 linhas
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt share_history hist_ignore_all_dups hist_ignore_space hist_reduce_blanks
+
+alias grep='grep --color=auto'
+(( $+commands[eza] )) && alias ls='eza --icons -l --git'
+alias lsa='ls -a'
+(( $+commands[lazygit] )) && alias lg='lazygit'
+
+export FZF_DEFAULT_OPTS='--layout=reverse --border'
+export FZF_CTRL_T_OPTS='--preview "bat --color=always --style=numbers --line-range=:500 {}"'
+(( $+commands[fzf] )) && source <(fzf --zsh)
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+	[[ -f "$HOME/.zsh/$plugin/$plugin.zsh" ]] && source "$HOME/.zsh/$plugin/$plugin.zsh"
+done
+unset plugin
+[[ -f "$HOME/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh" ]] && source "$HOME/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh"
+true
