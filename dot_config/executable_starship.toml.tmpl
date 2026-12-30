@@ -6,7 +6,12 @@
 palette = "catppuccin_mocha"
 
 # Setups
+{{ if eq (get .chezmoi.osRelease "id") "opensuse-microos" -}}
+# Etiqueta fixa: o hostname do servidor e localhost.localdomain
+format = "[ homelab ](bg:peach fg:crust bold) $python$conda$directory$git_branch$character"
+{{- else -}}
 format = "$python$conda$directory$git_branch$character"
+{{- end }}
 right_format = """$git_status$cmd_duration"""
 add_newline = false
 

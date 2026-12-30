@@ -93,18 +93,30 @@ dark_black="#181825"
 white="#cdd6f4"
 
 set -g pane-border-style "fg=#45475a bg=#1e1e2e" # i.e. "$onedark_black"
+{{ if eq (get .chezmoi.osRelease "id") "opensuse-microos" -}}
+set -g pane-active-border-style "fg=#fab387 bg=#1e1e2e"
+{{- else -}}
 set -g pane-active-border-style "fg=#89b4fa bg=#1e1e2e" # i.e. "$onedark_black"
+{{- end }}
 
 # Info on left (I don't have a session display for now)
 set -g status-left ''
 
 set -g status-position bottom
 set -g status-style "bg=#181825,fg=#cdd6f4"
+{{ if eq (get .chezmoi.osRelease "id") "opensuse-microos" -}}
+set -g status-left '#[fg=#11111b,bg=#fab387,bold] homelab #[fg=#fab387,bg=#181825,bold] #S '
+{{- else -}}
 set -g status-left '#[fg=#89b4fa,bold]#S '
+{{- end }}
 set -g status-right '  #[fg=#cdd6f4] %Y-%m-%d #[fg=white,bold]%H:%M:%S'
 
 set -g status-right-length 50
+{{ if eq (get .chezmoi.osRelease "id") "opensuse-microos" -}}
+set -g status-left-length 40
+{{- else -}}
 set -g status-left-length 20
+{{- end }}
 
 # Set the style for windows.
 # TODO: note that the 'red' in the status is not being shown, this is because we 

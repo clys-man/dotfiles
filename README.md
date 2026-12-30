@@ -58,7 +58,9 @@ On openSUSE MicroOS (detected through `/etc/os-release`), the same `chezmoi appl
 
 The server Zsh and Neovim files are in `.chezmoitemplates`. Zsh and tmux plugins are pinned to commits in `.chezmoiexternal.toml.tmpl`, so TPM, zinit and Oh My Zsh are not needed there.
 
-`nvim/init.lua` and `tmux/workspace.conf` are templates; use `chezmoi edit` for them, because `re-add` skips templates.
+A peach `homelab` label in the Starship prompt and tmux status bar tells the server apart from the desktop.
+
+`starship.toml`, `nvim/init.lua` and `tmux/workspace.conf` are templates; use `chezmoi edit` for them, because `re-add` skips templates.
 
 ## Update
 
