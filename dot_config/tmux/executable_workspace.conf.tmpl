@@ -135,7 +135,7 @@ run '~/.tmux/plugins/tpm/tpm'
 {{- else -}}
 # Plugins fixados em .chezmoiexternal.toml.tmpl, sem TPM. Continuum depois da statusline.
 set -g @continuum-save-interval '15'
-set -g @continuum-restore 'on'
+set -g @continuum-restore 'off'
 run '~/.config/tmux/plugins/tmux-resurrect/resurrect.tmux'
 run '~/.config/tmux/plugins/tmux-continuum/continuum.tmux'
 {{- end }}
